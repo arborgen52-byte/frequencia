@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arborgen - Controle de Frequência</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <button class="sidebar-fab" onclick="toggleSidebar()">☰</button>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand-panel">
+                <div class="brand-mark">A</div>
+                <div>
+                    <div class="brand-name">Arborgen</div>
+                    <div class="brand-tag">Controle de frequência premium</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Viveiros</div>
+                <button class="sidebar-tab nav-tab active" data-viveiro="1">Viveiro 1</button>
+                <button class="sidebar-tab nav-tab" data-viveiro="2">Viveiro 2</button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Filtrar por status</div>
+                <div class="filter-buttons">
+                    <button class="status-filter active" data-filter="all" onclick="setStatusFilter('all')">Todos</button>
+                    <button class="status-filter" data-filter="presente" onclick="setStatusFilter('presente')">Presente</button>
+                    <button class="status-filter" data-filter="falta" onclick="setStatusFilter('falta')">Falta</button>
+                    <button class="status-filter" data-filter="atestado" onclick="setStatusFilter('atestado')">Atestado</button>
+                    <button class="status-filter" data-filter="sem-registro" onclick="setStatusFilter('sem-registro')">Sem registro</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Ações rápidas</div>
+                <button class="btn btn-secondary full-width" onclick="limparTurno()">Limpar turno</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-title">Insight</div>
+                <p>Use filtros e ordenação para priorizar funcionários críticos e manter o painel enxuto.</p>
+            </div>
+        </aside>
+
+        <div class="dashboard-main">
+            <div class="top-panel">
+                <div class="mobile-menu-bar">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Viveiros / Filtros</button>
+                </div>
+                <header class="header">
+                    <div class="header-top">
+                        <div>
+                            <p class="eyebrow">Painel de Gestão</p>
+                            <h1 class="header-title">Arborgen | Controle de Frequência</h1>
+                        </div>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat"><div class="stat-number" id="total-funcionarios">0</div><div class="stat-label">Funcionários</div></div>
+                        <div class="stat"><div class="stat-number" id="presentes-hoje">0</div><div class="stat-label">Presentes Hoje</div></div>
+                        <div class="stat"><div class="stat-number" id="faltas-mes">0</div><div class="stat-label">Faltas Hoje</div></div>
+                        <div class="stat"><div class="stat-number" id="frequencia">0%</div><div class="stat-label">Frequência</div></div>
+                    </div>
+                </header>
+
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>Data</label>
+                        <input type="date" id="data-select">
+                    </div>
+                    <div class="filter-group">
+                        <label>Turno</label>
+                        <div class="turno-group">
+                            <button class="turno-btn manha active" id="turno-manha">Manhã</button>
+                            <button class="turno-btn tarde" id="turno-tarde">Tarde</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Ordenar</label>
+                        <select id="sort-select" onchange="setSortMethod(this.value)">
+                            <option value="name">Nome</option>
+                            <option value="status">Status</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <input id="pesquisa" placeholder="Pesquisar funcionário..." onkeyup="pesquisarFuncionario()">
+                    <div class="search-actions">
+                        <button class="btn btn-success" onclick="adicionarFuncionario()">Adicionar</button>
+                        <button class="btn btn-primary" onclick="todosPresentes()">Todos Presentes</button>
+                        <button class="btn btn-danger" onclick="todosFaltaram()">Todos Faltaram</button>
+                    </div>
+                </div>
+            </div>
+
+            <main class="main-content" id="main-content"></main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>Arborgen</span>
+                    <span>Dashboard de frequência corporativa</span>
+                    <span>Criado por Ezequiel Rodrigues</span>
+                    <span>© 2026</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Relatório</h2>
+                <button class="close" onclick="fecharModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="justificativaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="justificativaTitle" class="modal-title">Justificativa / Atestado</h2>
+                <button class="close" onclick="fecharJustificativaModal()">&times;</button>
+            </div>
+            <div id="justificativaBody"></div>
+        </div>
+    </div>
+</body>
+</html>
